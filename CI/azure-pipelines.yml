@@ -1,0 +1,23 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '7.0.x'
+    includePreviewVersions: true
+
+- script: dotnet build --configuration $(buildConfiguration)
+  displayName: 'dotnet build'
+
+- script: dotnet test --configuration $(buildConfiguration) --no-build --verbosity normal
+  displayName: 'dotnet test'
+
+# Notes: For Azure Blob Storage dependent integration tests, configure Azurite as a service or use Azure storage connection string as secret.
