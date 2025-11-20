@@ -1,0 +1,33 @@
+@ImageStore.Api_HostAddress = http://localhost:5240
+@sampleFile = ./test-files/sample.jpg
+
+GET {{ImageStore.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Upload image (REST Client multipart/form-data)
+# Use boundary style and include file from disk (VSCode REST Client compatible)
+POST {{ImageStore.Api_HostAddress}}/api/uploads
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+Accept: application/json
+
+------WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="sample.jpg"
+Content-Type: image/jpeg
+
+< {{sampleFile}}
+------WebKitFormBoundary--
+
+###
+
+### Upload image (curl example)
+# Run in terminal; ajusta o caminho do arquivo se necessário
+###
+
+curl -v -X POST "{{ImageStore.Api_HostAddress}}/api/uploads" -F "file=@{{sampleFile}}" -H "Accept: application/json"
+
+````````
+
+
+# Response

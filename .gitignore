@@ -1,0 +1,48 @@
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build artifacts
+bin/
+obj/
+**/bin/
+**/obj/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# Azure / local settings
+local.settings.json
+appsettings.Development.json
+.env
+.azure/
+
+# Logs
+*.log
+logs/
+TestResults/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Temporary files
+*.tmp
+*.temp
+
+# Coverage
+coverage/
+
+# Other
+*.publishsettings
+
