@@ -1,14 +1,3 @@
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-using FluentAssertions;
-using ImageStore.Api.Controllers;
-using ImageStore.Application;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Moq;
-using Xunit;
-
 namespace ImageStore.Api.Tests;
 
 public class UploadsControllerTests
